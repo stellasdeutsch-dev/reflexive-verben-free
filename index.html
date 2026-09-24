@@ -524,7 +524,7 @@ footer .copy{display:flex;justify-content:space-between;color:var(--muted);borde
 
 .marquee{overflow:hidden;margin-top:var(--gut);padding:4px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .mq-row{display:flex;gap:8px;width:max-content;animation:mq 46s linear infinite}
-.mq-row.rev{animation-direction:reverse;animation-duration:54s}
+.mq-row.mq-rev{animation-direction:reverse;animation-duration:54s}
 .mq-row+.mq-row{margin-top:8px}
 .marquee:hover .mq-row{animation-play-state:paused}
 .mq{flex:none;display:flex;align-items:center;gap:8px;border-radius:99px;padding:10px 16px;font-size:14px;background:var(--card);white-space:nowrap}
@@ -1384,7 +1384,7 @@ footer .copy{display:flex;justify-content:space-between;color:var(--muted);borde
   $$('[data-mq]').forEach(m => {
     const list = MQ[m.dataset.mq], half = Math.ceil(list.length / 2);
     const pill = x => `<span class="mq ${x[2]}"><span class="sw"></span><b>${x[0]}</b><small>${x[1]}</small></span>`;
-    const row = (items, rev) => `<div class="mq-row${rev ? ' rev' : ''}">${items.map(pill).join('')}${items.map(pill).join('')}</div>`;
+    const row = (items, rev) => `<div class="mq-row${rev ? ' mq-rev' : ''}">${items.map(pill).join('')}${items.map(pill).join('')}</div>`;
     m.innerHTML = row(list.slice(0, half)) + row(list.slice(half), true);
   });
 
